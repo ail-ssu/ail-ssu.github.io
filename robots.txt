@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ail-ssu.github.io/sitemap.xml

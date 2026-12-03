@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Adaptive Intelligence Lab</title>
+<meta name="description" content="Research at the Adaptive Intelligence Lab: a real-to-sim-to-real loop for robot learning - articulated digital twins, world models that report their own confidence, and language grounding for action.">
+<link rel="canonical" href="https://ail-ssu.github.io/research.html">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1e29">
+<meta name="theme-color" content="#ffffff">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adaptive Intelligence Lab">
+<meta property="og:title" content="Research | Adaptive Intelligence Lab">
+<meta property="og:description" content="A real-to-sim-to-real loop: articulated twins, auditable world models, and language grounding for action.">
+<meta property="og:url" content="https://ail-ssu.github.io/research.html">
+<meta property="og:image" content="https://ail-ssu.github.io/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adaptive Intelligence Lab, School of AI Software, Soongsil University">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/brand/favicon-180.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The body face comes from a CDN and must not hold up the first paint: it is
+     requested as a print stylesheet and switched on when it arrives. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script>
+/* Before first paint: (1) set the theme and the browser-chrome colour - one
+   theme-color meta with no media query, because the visitor's manual choice
+   must win over prefers-color-scheme; (2) switch the scroll-reveal on, and
+   switch it off again after 3 s unless main.js has reported in, so content
+   never stays hidden behind a script that failed to load. */
+(function(){var d=document.documentElement;d.classList.remove("no-js");d.classList.add("reveal-on");
+setTimeout(function(){if(!window.__ailReveal)d.classList.remove("reveal-on");},3000);
+try{var t=localStorage.getItem("theme");
+if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+document.documentElement.setAttribute("data-theme",t);
+var m=document.querySelector("meta[name=theme-color]");
+if(m)m.setAttribute("content",t==="dark"?"#0e1e29":"#ffffff");}catch(e){}})();
+</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ail-ssu.github.io/research.html#page",
+      "url": "https://ail-ssu.github.io/research.html",
+      "name": "Research",
+      "description": "Ongoing research on a real-to-sim-to-real loop for robot learning: articulated twins, auditable world models, and language grounding for action.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://ail-ssu.github.io/#site",
+        "name": "Adaptive Intelligence Lab",
+        "url": "https://ail-ssu.github.io/"
+      },
+      "publisher": {
+        "@type": "ResearchOrganization",
+        "@id": "https://ail-ssu.github.io/#lab",
+        "name": "Adaptive Intelligence Lab",
+        "url": "https://ail-ssu.github.io/"
+      },
+      "breadcrumb": {
+        "@id": "https://ail-ssu.github.io/research.html#crumbs"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ail-ssu.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research",
+          "item": "https://ail-ssu.github.io/research.html"
+        }
+      ],
+      "@id": "https://ail-ssu.github.io/research.html#crumbs"
+    },
+    {
+      "@type": "ItemList",
+      "name": "Research threads",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Articulated twins from one image",
+            "description": "From a single image to an object with parts and joints that a physics engine can drive.",
+            "url": "https://ail-ssu.github.io/research.html#twin"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Imagination you can audit",
+            "description": "A world model that reports how far each imagined future can be trusted.",
+            "url": "https://ail-ssu.github.io/research.html#world"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Grounding language in action",
+            "description": "From an instruction to the part that has to move, the direction it moves in, and the sub-task at hand.",
+            "url": "https://ail-ssu.github.io/research.html#ground"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Adaptive Intelligence Lab</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="research.html" aria-current="page">Research</a>
+      <a class="nav-link" href="publications.html">Publications</a>
+      <a class="nav-link" href="people.html">People</a>
+      <a class="nav-link" href="news.html">News</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="join.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle data-theme-state="light" aria-label="Switch to dark theme"
+              data-to-dark="Switch to dark theme" data-to-light="Switch to light theme">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+        </svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-drawer-open aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-scrim" id="drawer-scrim"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="drawer-head">
+    <span class="eyebrow">Menu</span>
+    <button class="icon-btn" type="button" data-drawer-close aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <nav class="drawer-nav" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="people.html">People</a>
+    <a href="news.html">News</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="join.html">Contact</a>
+  </nav>
+  <div class="drawer-foot">
+    Adaptive Intelligence Lab<br>
+    School of AI Software, Soongsil University
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Research</h1>
+      <p>
+        Robots need experience that no dataset holds. We turn real scenes into simulated
+        ones, train there, and go back to real objects.
+      </p>
+    </div>
+  </section>
+
+  <!-- One programme, so one entry: a card with a thumbnail that opens into the
+       detail. It is a <details>, so it opens without script; main.js only
+       makes sure a link to #twin, #world, #ground or #policy arrives with it
+       open. A second project is a second <details class="project">.
+
+       Every figure is generated: the blocks between FIG markers are written by
+       website-docs/figure-src/build.py - edit the figure's .py source and
+       re-run, never the markup here. -->
+  <section class="section">
+    <div class="container">
+
+      <details class="card project reveal" id="r2s2r">
+        <summary>
+          <div class="project-head">
+            <div class="project-thumb">
+              <!-- FIG:hero -->
+              <svg class="fig" id="hero" viewBox="208 0 464 464" role="img" aria-labelledby="hero-t hero-d" xmlns="http://www.w3.org/2000/svg"><title id="hero-t">Real to sim to real</title><desc id="hero-d">Three pictures stepped down a diagonal and joined by arrows: a photograph of a real kitchen cabinet, labelled real; a simulated twin of it with the drawer and door joints marked, labelled sim; and a robot arm reaching for a cabinet, labelled real. A dashed line runs from the robot back to the photograph, closing the loop.</desc><style>@media (prefers-reduced-motion:no-preference){.project-thumb.is-playing #hero .hero-t1{animation:fig-hero-in .55s cubic-bezier(.2,.7,.2,1) 0s both}.project-thumb.is-playing #hero .hero-a1{animation:fig-hero-fade .55s cubic-bezier(.2,.7,.2,1) 0.45s both}.project-thumb.is-playing #hero .hero-t2{animation:fig-hero-in .55s cubic-bezier(.2,.7,.2,1) 0.7s both}.project-thumb.is-playing #hero .hero-a2{animation:fig-hero-fade .55s cubic-bezier(.2,.7,.2,1) 1.15s both}.project-thumb.is-playing #hero .hero-t3{animation:fig-hero-in .55s cubic-bezier(.2,.7,.2,1) 1.4s both}.project-thumb.is-playing #hero .hero-loop{animation:fig-hero-fade .55s cubic-bezier(.2,.7,.2,1) 1.95s both}.project-thumb.is-playing #hero .hero-loop .s{animation:fig-hero-march 2.4s linear 2.1s 1 both}@keyframes fig-hero-in{from{opacity:0;transform:translateY(10px)}}@keyframes fig-hero-fade{from{opacity:0}}@keyframes fig-hero-march{from{stroke-dashoffset:54}to{stroke-dashoffset:0}}}</style><circle class="ft tone-brand" cx="428" cy="224" r="164" /><g class="hero-t1"><clipPath id="hero-photo-clip"><rect x="264" y="48" width="144" height="108" rx="8"/></clipPath><rect class="fmat" x="264" y="48" width="144" height="108" rx="8"/><image href="assets/img/research/obs.webp" x="264" y="48" width="144" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#hero-photo-clip)"/><rect class="s1 tone-line" data-box="photo" x="264" y="48" width="144" height="108" rx="8"/><rect class="f tone-muted" data-box="photo-chip" x="264" y="164" width="64" height="32" rx="16"/><text class="tx t-display tone-on" x="296" y="187.2" font-size="20" font-weight="700" text-anchor="middle">real</text></g><g class="hero-t2"><clipPath id="hero-twin-clip"><rect x="336" y="128" width="184" height="192" rx="8"/></clipPath><rect class="fmat" x="336" y="128" width="184" height="192" rx="8"/><image href="assets/img/research/twin.webp" x="336" y="128" width="184" height="192" preserveAspectRatio="xMidYMid slice" clip-path="url(#hero-twin-clip)"/><rect class="s1 tone-line" data-box="twin" x="336" y="128" width="184" height="192" rx="8"/><rect class="f tone-brand" data-box="twin-chip" x="336" y="328" width="64" height="32" rx="16"/><text class="tx t-display tone-on" x="368" y="351.2" font-size="20" font-weight="700" text-anchor="middle">sim</text></g><g class="hero-t3"><clipPath id="hero-robot-clip"><rect x="448" y="292" width="144" height="108" rx="8"/></clipPath><rect class="fmat" x="448" y="292" width="144" height="108" rx="8"/><image href="assets/img/research/policy.webp" x="448" y="292" width="144" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#hero-robot-clip)"/><rect class="s1 tone-line" data-box="robot" x="448" y="292" width="144" height="108" rx="8"/><rect class="f tone-muted" data-box="robot-chip" x="448" y="408" width="64" height="32" rx="16"/><text class="tx t-display tone-on" x="480" y="431.2" font-size="20" font-weight="700" text-anchor="middle">real</text></g><g class="hero-a1"><g class="fg-wire tone-ink" data-wire data-a="408,88" data-b="440,128"><path class="s tone-ink" d="M408 88L428 88Q440 88 440 100L440 118"/><path class="f tone-ink" d="M440 128L435.5 117L444.5 117Z"/></g></g><g class="hero-a2"><g class="fg-wire tone-ink" data-wire data-a="416,320" data-b="448,360"><path class="s tone-ink" d="M416 320L416 349Q416 360 427 360L438 360"/><path class="f tone-ink" d="M448 360L437 364.5L437 355.5Z"/></g></g><g class="hero-loop"><g class="fg-wire tone-orange" data-wire data-a="592,346" data-b="336,48"><path class="s tone-orange" d="M592 346L604 346Q616 346 616 334L616 144Q616 24 496 24L343 24Q336 24 336 31L336 38" stroke-dasharray="2 7"/><path class="f tone-orange" d="M336 48L331.5 37L340.5 37Z"/></g></g></svg>
+              <!-- /FIG:hero -->
+            </div>
+            <div class="project-text">
+              <p class="project-status">In progress</p>
+              <h2>Real to sim to real</h2>
+              <p class="project-sum">One loop for robot learning: a real scene becomes a simulated twin, a world model imagines in it, a grounding model reads the instruction, and a policy goes back to real objects.</p>
+              <div class="pill-row">
+                <span class="pill">Twin</span>
+                <span class="pill">World</span>
+                <span class="pill">Ground</span>
+                <span class="pill pill--quiet">Policy &middot; next</span>
+              </div>
+              <p class="project-more">
+                <span class="project-toggle"><span class="when-closed">Read more</span><span class="when-open">Close</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+              </p>
+            </div>
+          </div>
+        </summary>
+
+        <div class="project-body">
+          <section class="module module--first">
+            <p class="research-body research-lead">
+              Three modules are in progress &mdash; Twin, World and Ground &mdash; and they feed a
+              policy: the model that turns what a robot sees and is told into motion.
+            </p>
+            <figure class="research-fig">
+              <div class="fig-scroll">
+                <!-- FIG:fig-00 -->
+                <svg class="fig" id="fig-00" viewBox="0 0 1000 352" role="img" aria-labelledby="fig-00-t fig-00-d" xmlns="http://www.w3.org/2000/svg"><title id="fig-00-t">The real-to-sim-to-real loop</title><desc id="fig-00-d">The input is a real photograph of a kitchen cabinet and the instruction “Put the cup in the drawer.” It passes through three simulation modules in a row: Twin rebuilds the cabinet as parts and joints, World imagines rollouts with a confidence, and Ground turns the instruction into a mask and a motion. Policy, the next step, goes back to real, unseen objects, and a dashed return path sends its failures back to become the next twin.</desc><rect class="f tone-muted" data-box="b-real-in" x="24" y="24" width="168" height="32" rx="16"/><text class="tx t-display tone-on" x="108" y="45.04" font-size="14" font-weight="700" text-anchor="middle">Real</text><rect class="f tone-brand" data-box="b-sim" x="220" y="24" width="560" height="32" rx="16"/><text class="tx t-display tone-on" x="500" y="45.04" font-size="14" font-weight="700" text-anchor="middle">Simulation</text><rect class="f tone-muted" data-box="b-real-out" x="808" y="24" width="168" height="32" rx="16"/><text class="tx t-display tone-on" x="892" y="45.04" font-size="14" font-weight="700" text-anchor="middle">Real</text><rect class="s fp tone-line" data-box="input" x="24" y="72" width="168" height="200" rx="12"/><text class="tx t-display tone-ink" x="32" y="97.76" font-size="16" font-weight="700" text-anchor="start" data-in="input">Input</text><clipPath id="fig-00-input-pic-clip"><rect x="32" y="112" width="152" height="112" rx="8"/></clipPath><rect class="fmat" x="32" y="112" width="152" height="112" rx="8"/><image href="assets/img/research/obs.webp" x="32" y="112" width="152" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-00-input-pic-clip)"/><rect class="s1 tone-line" data-box="input-pic" x="32" y="112" width="152" height="112" rx="8"/><text class="tx t-sans tone-ink" x="108" y="243.68" font-size="13" font-weight="500" text-anchor="middle" data-in="input">“Put the cup</text><text class="tx t-sans tone-ink" x="108" y="261.68" font-size="13" font-weight="500" text-anchor="middle" data-in="input">in the drawer.”</text><rect class="s ft tone-brand" data-box="twin" x="220" y="72" width="168" height="200" rx="12"/><circle class="f tone-brand" data-box="n1" cx="240" cy="92" r="13"/><text class="tx t-display tone-on" x="240" y="96.68" font-size="13" font-weight="800" text-anchor="middle">1</text><text class="tx t-display tone-ink" x="261" y="97.76" font-size="16" font-weight="700" text-anchor="start" data-in="twin">Twin</text><clipPath id="fig-00-twin-pic-clip"><rect x="228" y="112" width="152" height="112" rx="8"/></clipPath><rect class="fmat" x="228" y="112" width="152" height="112" rx="8"/><image href="assets/img/research/twin-43.webp" x="228" y="112" width="152" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-00-twin-pic-clip)"/><rect class="s1 tone-line" data-box="twin-pic" x="228" y="112" width="152" height="112" rx="8"/><text class="tx t-sans tone-muted" x="304" y="252.68" font-size="13" font-weight="500" text-anchor="middle" data-in="twin">parts + joints</text><rect class="s ft tone-brand" data-box="world" x="416" y="72" width="168" height="200" rx="12"/><circle class="f tone-brand" data-box="n2" cx="436" cy="92" r="13"/><text class="tx t-display tone-on" x="436" y="96.68" font-size="13" font-weight="800" text-anchor="middle">2</text><text class="tx t-display tone-ink" x="457" y="97.76" font-size="16" font-weight="700" text-anchor="start" data-in="world">World</text><clipPath id="fig-00-world-pic-clip"><rect x="424" y="112" width="152" height="112" rx="8"/></clipPath><rect class="fmat" x="424" y="112" width="152" height="112" rx="8"/><image href="assets/img/research/rollout-3.webp" x="424" y="112" width="152" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-00-world-pic-clip)"/><rect class="s1 tone-line" data-box="world-pic" x="424" y="112" width="152" height="112" rx="8"/><text class="tx t-sans tone-muted" x="500" y="252.68" font-size="13" font-weight="500" text-anchor="middle" data-in="world">rollouts + confidence</text><rect class="s ft tone-brand" data-box="ground" x="612" y="72" width="168" height="200" rx="12"/><circle class="f tone-brand" data-box="n3" cx="632" cy="92" r="13"/><text class="tx t-display tone-on" x="632" y="96.68" font-size="13" font-weight="800" text-anchor="middle">3</text><text class="tx t-display tone-ink" x="653" y="97.76" font-size="16" font-weight="700" text-anchor="start" data-in="ground">Ground</text><clipPath id="fig-00-ground-pic-clip"><rect x="620" y="112" width="152" height="112" rx="8"/></clipPath><rect class="fmat" x="620" y="112" width="152" height="112" rx="8"/><image href="assets/img/research/ground.webp" x="620" y="112" width="152" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-00-ground-pic-clip)"/><rect class="s1 tone-line" data-box="ground-pic" x="620" y="112" width="152" height="112" rx="8"/><text class="tx t-sans tone-muted" x="696" y="252.68" font-size="13" font-weight="500" text-anchor="middle" data-in="ground">mask + motion</text><path class="s fp tone-brand" d="M892 272H820A12 12 0 0 1 808 260V84A12 12 0 0 1 820 72H964A12 12 0 0 1 976 84V260A12 12 0 0 1 964 272Z" stroke-dasharray="6.504 6.504" stroke-dashoffset="3.252"/><rect class="fg-anchor" data-box="policy" x="808" y="72" width="168" height="200" fill="none"/><circle class="f tone-brand" data-box="n4" cx="828" cy="92" r="13"/><text class="tx t-display tone-on" x="828" y="96.68" font-size="13" font-weight="800" text-anchor="middle">4</text><text class="tx t-display tone-ink" x="849" y="97.76" font-size="16" font-weight="700" text-anchor="start" data-in="policy">Policy</text><rect class="s fp tone-muted" data-box="policy-next" x="926" y="81" width="42" height="22" rx="11"/><text class="tx t-display tone-ink" x="947" y="96.32" font-size="12" font-weight="700" text-anchor="middle">next</text><clipPath id="fig-00-policy-pic-clip"><rect x="816" y="112" width="152" height="112" rx="8"/></clipPath><rect class="fmat" x="816" y="112" width="152" height="112" rx="8"/><image href="assets/img/research/policy.webp" x="816" y="112" width="152" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-00-policy-pic-clip)"/><rect class="s1 tone-line" data-box="policy-pic" x="816" y="112" width="152" height="112" rx="8"/><text class="tx t-sans tone-muted" x="892" y="252.68" font-size="13" font-weight="500" text-anchor="middle" data-in="policy">unseen objects</text><g class="fg-wire tone-ink" data-wire data-a="192,168" data-b="220,168"><path class="s tone-ink" d="M192 168L210 168"/><path class="f tone-ink" d="M220 168L209 172.5L209 163.5Z"/></g><g class="fg-wire tone-ink" data-wire data-a="388,168" data-b="416,168"><path class="s tone-ink" d="M388 168L406 168"/><path class="f tone-ink" d="M416 168L405 172.5L405 163.5Z"/></g><g class="fg-wire tone-ink" data-wire data-a="584,168" data-b="612,168"><path class="s tone-ink" d="M584 168L602 168"/><path class="f tone-ink" d="M612 168L601 172.5L601 163.5Z"/></g><g class="fg-wire tone-ink" data-wire data-a="780,168" data-b="808,168"><path class="s tone-ink" d="M780 168L798 168"/><path class="f tone-ink" d="M808 168L797 172.5L797 163.5Z"/></g><rect class="s fp tone-orange" data-box="loop" x="488" y="298" width="220" height="28" rx="14"/><text class="tx t-display tone-ink" x="598" y="316.68" font-size="13" font-weight="700" text-anchor="middle">failures become the next twin</text><g class="fg-wire tone-orange" data-wire data-a="708,312" data-b="892,272"><path class="s tone-orange" d="M708 312L882 312Q892 312 892 302L892 272" stroke-dasharray="2 7"/></g><g class="fg-wire tone-orange" data-wire data-a="488,312" data-b="304,272"><path class="s tone-orange" d="M488 312L314 312Q304 312 304 302L304 282" stroke-dasharray="2 7"/><path class="f tone-orange" d="M304 272L308.5 283L299.5 283Z"/></g></svg>
+                <!-- /FIG:fig-00 -->
+              </div>
+            </figure>
+            <!-- What the lab's three words mean in this programme. Aims, not results. -->
+            <dl class="claim-row">
+              <div>
+                <dt>Reliable</dt>
+                <dd>Imagined experience is used only as far as the world model can vouch for it.</dd>
+              </div>
+              <div>
+                <dt>Safe</dt>
+                <dd>Behavior that generalizes, so that an unseen object does not become a dangerous one &mdash; and inference that can stay on the robot, offline.</dd>
+              </div>
+              <div>
+                <dt>Adaptive</dt>
+                <dd>Where the policy fails decides which twin is built next.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="module" id="twin">
+            <div class="research-top">
+              <div class="research-item-head">
+                <span class="research-num">01</span>
+                <h3><span class="research-tag">Twin</span>Articulated twins from one image</h3>
+              </div>
+              <p class="research-body research-lead">From a single image to an object with parts and joints that a physics engine can drive.</p>
+            </div>
+            <figure class="research-fig">
+              <div class="fig-scroll">
+                <!-- FIG:fig-01 -->
+                <svg class="fig" id="fig-01" viewBox="0 0 1000 320" role="img" aria-labelledby="fig-01-t fig-01-d" xmlns="http://www.w3.org/2000/svg"><title id="fig-01-t">Twin: from one image to a validated articulated asset and its variations</title><desc id="fig-01-d">A real photograph of a kitchen cabinet goes into an articulated 3D generator, which returns a simulated twin with separate parts and joint axes. A physics engine drives the twin through its full travel as a check, and a twin that passes is varied into a stack of cousins, targeted at where the policy fails.</desc><rect class="f tone-muted" data-box="b-real" x="24" y="24" width="192" height="32" rx="16"/><text class="tx t-display tone-on" x="120" y="45.04" font-size="14" font-weight="700" text-anchor="middle">Real</text><rect class="f tone-brand" data-box="b-sim" x="248" y="24" width="728" height="32" rx="16"/><text class="tx t-display tone-on" x="612" y="45.04" font-size="14" font-weight="700" text-anchor="middle">Simulation</text><clipPath id="fig-01-obs-clip"><rect x="24" y="72" width="192" height="144" rx="8"/></clipPath><rect class="fmat" x="24" y="72" width="192" height="144" rx="8"/><image href="assets/img/research/obs.webp" x="24" y="72" width="192" height="144" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-01-obs-clip)"/><rect class="s1 tone-line" data-box="obs" x="24" y="72" width="192" height="144" rx="8"/><rect class="s ft tone-brand" data-box="gen" x="248" y="104" width="144" height="80" rx="12"/><text class="tx t-display tone-ink" x="320" y="138.76" font-size="16" font-weight="700" text-anchor="middle" data-in="gen">Articulated</text><text class="tx t-display tone-ink" x="320" y="160.76" font-size="16" font-weight="700" text-anchor="middle" data-in="gen">3D generator</text><clipPath id="fig-01-twin-clip"><rect x="424" y="72" width="136" height="144" rx="8"/></clipPath><rect class="fmat" x="424" y="72" width="136" height="144" rx="8"/><image href="assets/img/research/twin.webp" x="424" y="72" width="136" height="144" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-01-twin-clip)"/><rect class="s1 tone-line" data-box="twin" x="424" y="72" width="136" height="144" rx="8"/><clipPath id="fig-01-val-clip"><rect x="592" y="72" width="192" height="144" rx="8"/></clipPath><rect class="fmat" x="592" y="72" width="192" height="144" rx="8"/><image href="assets/img/research/validate.webp" x="592" y="72" width="192" height="144" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-01-val-clip)"/><rect class="s1 tone-line" data-box="val" x="592" y="72" width="192" height="144" rx="8"/><circle class="f tone-brand" cx="768" cy="88" r="10" /><path class="s tone-paper" d="M763.45 88.45L766.64 91.64L773 84.36" /><clipPath id="fig-01-cousin-3-clip"><rect x="816" y="72" width="112" height="112" rx="8"/></clipPath><rect class="fmat" x="816" y="72" width="112" height="112" rx="8"/><image href="assets/img/research/cousin-3.webp" x="816" y="72" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-01-cousin-3-clip)"/><rect class="s1 tone-line" data-box="cousin-3" x="816" y="72" width="112" height="112" rx="8"/><clipPath id="fig-01-cousin-2-clip"><rect x="840" y="88" width="112" height="112" rx="8"/></clipPath><rect class="fmat" x="840" y="88" width="112" height="112" rx="8"/><image href="assets/img/research/cousin-2.webp" x="840" y="88" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-01-cousin-2-clip)"/><rect class="s1 tone-line" data-box="cousin-2" x="840" y="88" width="112" height="112" rx="8"/><clipPath id="fig-01-cousin-1-clip"><rect x="864" y="104" width="112" height="112" rx="8"/></clipPath><rect class="fmat" x="864" y="104" width="112" height="112" rx="8"/><image href="assets/img/research/cousin-1.webp" x="864" y="104" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-01-cousin-1-clip)"/><rect class="s1 tone-line" data-box="cousin-1" x="864" y="104" width="112" height="112" rx="8"/><rect class="fg-anchor" data-box="cousins" x="816" y="72" width="160" height="144" fill="none"/><text class="tx t-sans tone-muted" x="120" y="236.68" font-size="13" font-weight="500" text-anchor="middle">one image</text><text class="tx t-sans tone-muted" x="492" y="236.68" font-size="13" font-weight="500" text-anchor="middle">parts + joints</text><text class="tx t-sans tone-muted" x="688" y="236.68" font-size="13" font-weight="500" text-anchor="middle">physics check</text><text class="tx t-sans tone-muted" x="896" y="236.68" font-size="13" font-weight="500" text-anchor="middle">targeted cousins</text><text class="tx t-sans tone-muted" x="688" y="254.68" font-size="13" font-weight="400" text-anchor="middle">kept only if it survives its full travel</text><rect class="s fp tone-orange" data-box="fails" x="816" y="268" width="160" height="28" rx="14"/><text class="tx t-display tone-ink" x="896" y="286.68" font-size="13" font-weight="700" text-anchor="middle">where the policy fails</text><g class="fg-wire tone-orange" data-wire data-a="960,268" data-b="960,216"><path class="s tone-orange" d="M960 268L960 226" stroke-dasharray="2 7"/><path class="f tone-orange" d="M960 216L964.5 227L955.5 227Z"/></g><g class="fg-wire tone-ink" data-wire data-a="216,144" data-b="248,144"><path class="s tone-ink" d="M216 144L238 144"/><path class="f tone-ink" d="M248 144L237 148.5L237 139.5Z"/></g><g class="fg-wire tone-ink" data-wire data-a="392,144" data-b="424,144"><path class="s tone-ink" d="M392 144L414 144"/><path class="f tone-ink" d="M424 144L413 148.5L413 139.5Z"/></g><g class="fg-wire tone-ink" data-wire data-a="560,144" data-b="592,144"><path class="s tone-ink" d="M560 144L582 144"/><path class="f tone-ink" d="M592 144L581 148.5L581 139.5Z"/></g><g class="fg-wire tone-ink" data-wire data-a="784,144" data-b="816,144"><path class="s tone-ink" d="M784 144L806 144"/><path class="f tone-ink" d="M816 144L805 148.5L805 139.5Z"/></g></svg>
+                <!-- /FIG:fig-01 -->
+              </div>
+            </figure>
+            <div class="research-foot">
+              <div class="research-prose">
+                <p class="research-body">The scene a robot will manipulate is in no dataset, so we are building a generator that turns one photograph into an articulated 3D twin, with its parts, joints and limits.</p>
+                <p class="research-body">A twin counts only if a physics engine can drive it through its full travel. Each one is then varied into cousins &mdash; close variations &mdash; aimed at where the policy is weakest.</p>
+              </div>
+              <aside class="research-rail">
+                <p class="rail-label">Keywords</p>
+                <div class="pill-row">
+                  <span class="pill">Real-to-Sim</span>
+                  <span class="pill">Articulated Objects</span>
+                  <span class="pill">Physics Validation</span>
+                  <span class="pill">Digital Cousins</span>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="module" id="world">
+            <div class="research-top">
+              <div class="research-item-head">
+                <span class="research-num">02</span>
+                <h3><span class="research-tag">World</span>Imagination you can audit</h3>
+              </div>
+              <p class="research-body research-lead">A world model that reports how far each imagined future can be trusted.</p>
+            </div>
+            <figure class="research-fig">
+              <div class="fig-scroll">
+                <!-- FIG:fig-02 -->
+                <svg class="fig" id="fig-02" viewBox="0 0 1000 320" role="img" aria-labelledby="fig-02-t fig-02-d" xmlns="http://www.w3.org/2000/svg"><title id="fig-02-t">World: a world model that reports how far each imagined future can be trusted</title><desc id="fig-02-d">A world model with a self-confidence estimate, calibrated on counterfactual rollouts from the simulated twins, imagines five steps of a robot arm pulling a drawer open. Under each imagined frame is a confidence bar that gets shorter step by step. A threshold cut after the third frame separates the three frames that are kept from the two low-confidence frames that are truncated.</desc><rect class="f tone-brand" data-box="b-sim" x="24" y="24" width="952" height="32" rx="16"/><text class="tx t-display tone-on" x="500" y="45.04" font-size="14" font-weight="700" text-anchor="middle">Simulation</text><rect class="s ft tone-brand" data-box="world" x="24" y="112" width="168" height="80" rx="12"/><text class="tx t-display tone-ink" x="108" y="146.76" font-size="16" font-weight="700" text-anchor="middle" data-in="world">World model</text><text class="tx t-display tone-ink" x="108" y="167.68" font-size="13" font-weight="500" text-anchor="middle" data-in="world">+ self-confidence</text><text class="tx t-sans tone-muted" x="240" y="84.68" font-size="13" font-weight="500" text-anchor="start">imagined rollout</text><clipPath id="fig-02-roll-1-clip"><rect x="240" y="104" width="128" height="96" rx="8"/></clipPath><rect class="fmat" x="240" y="104" width="128" height="96" rx="8"/><image href="assets/img/research/rollout-1.webp" x="240" y="104" width="128" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-02-roll-1-clip)"/><rect class="s1 tone-line" data-box="roll-1" x="240" y="104" width="128" height="96" rx="8"/><rect class="f tone-line" x="240" y="208" width="128" height="8" rx="4" /><rect class="f tone-brand" x="240" y="208" width="120" height="8" rx="4" /><text class="tx t-sans tone-muted" x="304" y="236.68" font-size="13" font-weight="500" text-anchor="middle">t+1</text><clipPath id="fig-02-roll-2-clip"><rect x="392" y="104" width="128" height="96" rx="8"/></clipPath><rect class="fmat" x="392" y="104" width="128" height="96" rx="8"/><image href="assets/img/research/rollout-2.webp" x="392" y="104" width="128" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-02-roll-2-clip)"/><rect class="s1 tone-line" data-box="roll-2" x="392" y="104" width="128" height="96" rx="8"/><rect class="f tone-line" x="392" y="208" width="128" height="8" rx="4" /><rect class="f tone-brand" x="392" y="208" width="104" height="8" rx="4" /><text class="tx t-sans tone-muted" x="456" y="236.68" font-size="13" font-weight="500" text-anchor="middle">t+2</text><clipPath id="fig-02-roll-3-clip"><rect x="544" y="104" width="128" height="96" rx="8"/></clipPath><rect class="fmat" x="544" y="104" width="128" height="96" rx="8"/><image href="assets/img/research/rollout-3.webp" x="544" y="104" width="128" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-02-roll-3-clip)"/><rect class="s1 tone-line" data-box="roll-3" x="544" y="104" width="128" height="96" rx="8"/><rect class="f tone-line" x="544" y="208" width="128" height="8" rx="4" /><rect class="f tone-brand" x="544" y="208" width="88" height="8" rx="4" /><text class="tx t-sans tone-muted" x="608" y="236.68" font-size="13" font-weight="500" text-anchor="middle">t+3</text><clipPath id="fig-02-roll-4-clip"><rect x="696" y="104" width="128" height="96" rx="8"/></clipPath><rect class="fmat" x="696" y="104" width="128" height="96" rx="8"/><image href="assets/img/research/rollout-4.webp" x="696" y="104" width="128" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-02-roll-4-clip)"/><rect class="fg-anchor" data-box="roll-4" x="696" y="104" width="128" height="96" fill="none"/><rect class="fm tone-paper" x="696" y="104" width="128" height="96" rx="8" /><rect class="s1 tone-line" x="696" y="104" width="128" height="96" rx="8" /><circle class="f tone-orange" cx="808" cy="120" r="10" /><path class="s tone-paper" d="M804.36 116.36L811.64 123.64M811.64 116.36L804.36 123.64" /><rect class="f tone-line" x="696" y="208" width="128" height="8" rx="4" /><rect class="f tone-orange" x="696" y="208" width="48" height="8" rx="4" /><text class="tx t-sans tone-muted" x="760" y="236.68" font-size="13" font-weight="500" text-anchor="middle">t+4</text><clipPath id="fig-02-roll-5-clip"><rect x="848" y="104" width="128" height="96" rx="8"/></clipPath><rect class="fmat" x="848" y="104" width="128" height="96" rx="8"/><image href="assets/img/research/rollout-5.webp" x="848" y="104" width="128" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-02-roll-5-clip)"/><rect class="fg-anchor" data-box="roll-5" x="848" y="104" width="128" height="96" fill="none"/><rect class="fm tone-paper" x="848" y="104" width="128" height="96" rx="8" /><rect class="s1 tone-line" x="848" y="104" width="128" height="96" rx="8" /><circle class="f tone-orange" cx="960" cy="120" r="10" /><path class="s tone-paper" d="M956.36 116.36L963.64 123.64M963.64 116.36L956.36 123.64" /><rect class="f tone-line" x="848" y="208" width="128" height="8" rx="4" /><rect class="f tone-orange" x="848" y="208" width="24" height="8" rx="4" /><text class="tx t-sans tone-muted" x="912" y="236.68" font-size="13" font-weight="500" text-anchor="middle">t+5</text><text class="tx t-sans tone-muted" x="232" y="216.68" font-size="13" font-weight="500" text-anchor="end">confidence</text><g class="fg-wire tone-ink" data-wire data-a="192,152" data-b="240,152"><path class="s tone-ink" d="M192 152L230 152"/><path class="f tone-ink" d="M240 152L229 156.5L229 147.5Z"/></g><text class="tx t-sans tone-muted" x="684" y="84.68" font-size="13" font-weight="500" text-anchor="middle">threshold</text><path class="s tone-orange" d="M684 96V294" stroke-dasharray="6 6"/><path class="s1 tone-muted" d="M240 248L240 254L672 254L672 248" /><path class="s1 tone-muted" d="M696 248L696 254L976 254L976 248" /><text class="tx t-display tone-ink" x="456" y="277.04" font-size="14" font-weight="700" text-anchor="middle">keep</text><text class="tx t-display tone-ink" x="836" y="277.04" font-size="14" font-weight="700" text-anchor="middle">truncate</text><rect class="s fp tone-line" data-box="cal" x="24" y="248" width="168" height="48" rx="12"/><text class="tx t-sans tone-muted" x="108" y="267.68" font-size="13" font-weight="500" text-anchor="middle" data-in="cal">counterfactual rollouts</text><text class="tx t-sans tone-muted" x="108" y="285.68" font-size="13" font-weight="500" text-anchor="middle" data-in="cal">from twins</text><g class="fg-wire tone-muted" data-wire data-a="108,248" data-b="108,192"><path class="s tone-muted" d="M108 248L108 202" stroke-dasharray="2 7"/><path class="f tone-muted" d="M108 192L112.5 203L103.5 203Z"/></g></svg>
+                <!-- /FIG:fig-02 -->
+              </div>
+            </figure>
+            <div class="research-foot">
+              <div class="research-prose">
+                <p class="research-body">A world model predicts what a scene will look like after an action. One that is confidently wrong is worse than none: a plausible but false rollout poisons the policy trained on it.</p>
+                <p class="research-body">We are building one that estimates its own confidence at every step, calibrated against counterfactual rollouts in the twins, so that only the stretch it can vouch for is kept.</p>
+              </div>
+              <aside class="research-rail">
+                <p class="rail-label">Keywords</p>
+                <div class="pill-row">
+                  <span class="pill">World Models</span>
+                  <span class="pill">Calibrated Confidence</span>
+                  <span class="pill">Imagined Rollouts</span>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="module" id="ground">
+            <div class="research-top">
+              <div class="research-item-head">
+                <span class="research-num">03</span>
+                <h3><span class="research-tag">Ground</span>Grounding language in action</h3>
+              </div>
+              <p class="research-body research-lead">From an instruction to the part that has to move, the direction it moves in, and the sub-task at hand.</p>
+            </div>
+            <figure class="research-fig">
+              <div class="fig-scroll">
+                <!-- FIG:fig-03 -->
+                <svg class="fig" id="fig-03" viewBox="0 0 1000 336" role="img" aria-labelledby="fig-03-t fig-03-d" xmlns="http://www.w3.org/2000/svg"><title id="fig-03-t">Ground: from an instruction to the part, its motion and the sub-task</title><desc id="fig-03-d">A real photo of a kitchen cabinet and the instruction “Put the cup in the drawer.” enter a grounding model. It returns a mask over the drawer handle with the direction it moves in, and a sub-task plan: grasp handle (done), pull drawer (current), place cup (next). The model also checks whether the instruction matches no target or several. Its training labels are rendered from simulated twins, not annotated by hand.</desc><rect class="f tone-muted" data-box="b-real" x="24" y="24" width="192" height="32" rx="16"/><text class="tx t-display tone-on" x="120" y="45.04" font-size="14" font-weight="700" text-anchor="middle">Real</text><rect class="f tone-brand" data-box="b-sim" x="248" y="24" width="728" height="32" rx="16"/><text class="tx t-display tone-on" x="612" y="45.04" font-size="14" font-weight="700" text-anchor="middle">Simulation</text><clipPath id="fig-03-obs-clip"><rect x="24" y="72" width="192" height="144" rx="8"/></clipPath><rect class="fmat" x="24" y="72" width="192" height="144" rx="8"/><image href="assets/img/research/obs.webp" x="24" y="72" width="192" height="144" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-03-obs-clip)"/><rect class="s1 tone-line" data-box="obs" x="24" y="72" width="192" height="144" rx="8"/><rect class="s ft tone-brand" data-box="mod" x="248" y="104" width="236" height="80" rx="12"/><text class="tx t-display tone-ink" x="366" y="149.76" font-size="16" font-weight="700" text-anchor="middle" data-in="mod">Grounding model</text><clipPath id="fig-03-mask-clip"><rect x="516" y="72" width="192" height="144" rx="8"/></clipPath><rect class="fmat" x="516" y="72" width="192" height="144" rx="8"/><image href="assets/img/research/ground.webp" x="516" y="72" width="192" height="144" preserveAspectRatio="xMidYMid slice" clip-path="url(#fig-03-mask-clip)"/><rect class="s1 tone-line" data-box="mask" x="516" y="72" width="192" height="144" rx="8"/><rect class="s fp tone-line" data-box="plan" x="740" y="72" width="236" height="144" rx="12"/><text class="tx t-display tone-ink" x="756" y="93.04" font-size="14" font-weight="700" text-anchor="start" data-in="plan">Sub-task plan</text><path class="s1 tone-line" d="M740 104L976 104"/><text class="tx t-display tone-ink" x="761" y="133.04" font-size="14" font-weight="600" text-anchor="middle" data-in="plan">1</text><text class="tx t-display tone-ink" x="776" y="133.04" font-size="14" font-weight="600" text-anchor="start" data-in="plan">grasp handle</text><circle class="f tone-brand" cx="952" cy="128" r="8" /><path class="s tone-paper" d="M948.36 128.36L950.91 130.91L956 125.09" /><text class="tx t-display tone-ink" x="761" y="165.04" font-size="14" font-weight="700" text-anchor="middle" data-in="plan">2</text><text class="tx t-display tone-ink" x="776" y="165.04" font-size="14" font-weight="700" text-anchor="start" data-in="plan">pull drawer</text><circle class="f tone-brand" cx="952" cy="160" r="5" /><text class="tx t-display tone-muted" x="761" y="197.04" font-size="14" font-weight="600" text-anchor="middle" data-in="plan">3</text><text class="tx t-display tone-muted" x="776" y="197.04" font-size="14" font-weight="600" text-anchor="start" data-in="plan">place cup</text><rect class="s fp tone-line" data-box="instr" x="24" y="256" width="192" height="32" rx="12"/><text class="tx t-sans tone-ink" x="120" y="276.68" font-size="13" font-weight="500" text-anchor="middle" data-in="instr">“Put the cup in the drawer.”</text><text class="tx t-sans tone-muted" x="120" y="236.68" font-size="13" font-weight="500" text-anchor="middle">observation</text><text class="tx t-sans tone-muted" x="612" y="236.68" font-size="13" font-weight="500" text-anchor="middle">mask + motion</text><text class="tx t-sans tone-muted" x="120" y="308.68" font-size="13" font-weight="500" text-anchor="middle">instruction</text><text class="tx t-sans tone-muted" x="612" y="308.68" font-size="13" font-weight="400" text-anchor="middle">labels rendered from twins, not annotated by hand</text><rect class="s fp tone-orange" data-box="check" x="294" y="216" width="144" height="56" rx="12" stroke-dasharray="6 6"/><text class="tx t-display tone-ink" x="366" y="238.68" font-size="13" font-weight="600" text-anchor="middle" data-in="check">no target?</text><text class="tx t-display tone-ink" x="366" y="258.68" font-size="13" font-weight="600" text-anchor="middle" data-in="check">several targets?</text><g class="fg-wire tone-orange" data-wire data-a="366,184" data-b="366,216"><path class="s tone-orange" d="M366 184L366 206" stroke-dasharray="2 7"/><path class="f tone-orange" d="M366 216L361.5 205L370.5 205Z"/></g><g class="fg-wire tone-ink" data-wire data-a="216,144" data-b="248,144"><path class="s tone-ink" d="M216 144L238 144"/><path class="f tone-ink" d="M248 144L237 148.5L237 139.5Z"/></g><g class="fg-wire tone-ink" data-wire data-a="216,272" data-b="248,144"><path class="s tone-ink" d="M216 272L223 272Q228 272 228 267L228 149Q228 144 233 144L238 144"/><path class="f tone-ink" d="M248 144L237 148.5L237 139.5Z"/></g><g class="fg-wire tone-ink" data-wire data-a="484,144" data-b="516,144"><path class="s tone-ink" d="M484 144L506 144"/><path class="f tone-ink" d="M516 144L505 148.5L505 139.5Z"/></g><g class="fg-wire tone-ink" data-wire data-a="708,144" data-b="740,144"><path class="s tone-ink" d="M708 144L730 144"/><path class="f tone-ink" d="M740 144L729 148.5L729 139.5Z"/></g></svg>
+                <!-- /FIG:fig-03 -->
+              </div>
+            </figure>
+            <div class="research-foot">
+              <div class="research-prose">
+                <p class="research-body">A mask alone is not enough for a policy. We are building a model that predicts the part to act on, its motion and the sub-task it belongs to &mdash; and that says so when the instruction matches nothing, or several things.</p>
+              </div>
+              <aside class="research-rail">
+                <p class="rail-label">Keywords</p>
+                <div class="pill-row">
+                  <span class="pill">Affordance Grounding</span>
+                  <span class="pill">Referring Segmentation</span>
+                  <span class="pill">Sub-task Prediction</span>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="module module--next" id="policy">
+            <div class="research-top">
+              <div class="research-item-head">
+                <span class="research-num">04</span>
+                <h3><span class="research-tag">Policy &middot; next</span>Back to real objects</h3>
+              </div>
+              <p class="research-body research-lead">
+                A vision-language-action policy trained on real, simulated and imagined data,
+                tested on objects it has never seen. Where it fails, and where the world model
+                was unsure, becomes the next twin.
+              </p>
+            </div>
+          </section>
+        </div>
+      </details>
+
+      <p class="section-actions">
+        <a class="link-arrow" href="publications.html">Earlier work: publications <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="card card--flat">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow--warm">Work with us</span>
+            <h2 class="section-title">Students and collaborators</h2>
+          </div>
+          <p class="section-sub">
+            We are recruiting graduate students and undergraduate interns, and welcome partners
+            in service and manufacturing robotics, where a policy must work on objects nobody
+            collected data for.
+          </p>
+        </div>
+        <p class="section-actions">
+          <a class="link-arrow" href="join.html">Open positions and contact <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand">Adaptive Intelligence Lab</p>
+        <p>School of AI Software, Soongsil University</p>
+        <img class="footer-logo" src="assets/img/brand/ssu-logo-white.png" width="209" height="42"
+             alt="Soongsil University" loading="lazy" decoding="async">
+      </div>
+      <dl class="footer-dl">
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:namyup.kim@ssu.ac.kr">namyup.kim@ssu.ac.kr</a></dd>
+        </div>
+        <div>
+          <dt>Department</dt>
+          <dd><a href="https://ai.ssu.ac.kr/" target="_blank" rel="noopener noreferrer">ai.ssu.ac.kr</a></dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd>369 Sangdo-ro, Dongjak-gu, Seoul 06978, Korea</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Adaptive Intelligence Lab, Soongsil University.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

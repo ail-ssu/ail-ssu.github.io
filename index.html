@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Intelligence Lab | Soongsil University</title>
+<meta name="description" content="Beyond chasing AGI: the Adaptive Intelligence Lab at Soongsil University builds AI that stays reliable, safe and adaptive on things it has never seen.">
+<link rel="canonical" href="https://ail-ssu.github.io/">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1e29">
+<meta name="theme-color" content="#ffffff">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adaptive Intelligence Lab">
+<meta property="og:title" content="Adaptive Intelligence Lab | Soongsil University">
+<meta property="og:description" content="Beyond chasing AGI: reliable, safe and adaptive AI in the wild. School of AI Software, Soongsil University.">
+<meta property="og:url" content="https://ail-ssu.github.io/">
+<meta property="og:image" content="https://ail-ssu.github.io/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adaptive Intelligence Lab, School of AI Software, Soongsil University">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/brand/favicon-180.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The body face comes from a CDN and must not hold up the first paint: it is
+     requested as a print stylesheet and switched on when it arrives. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script>
+/* Before first paint: (1) set the theme and the browser-chrome colour - one
+   theme-color meta with no media query, because the visitor's manual choice
+   must win over prefers-color-scheme; (2) switch the scroll-reveal on, and
+   switch it off again after 3 s unless main.js has reported in, so content
+   never stays hidden behind a script that failed to load. */
+(function(){var d=document.documentElement;d.classList.remove("no-js");d.classList.add("reveal-on");
+setTimeout(function(){if(!window.__ailReveal)d.classList.remove("reveal-on");},3000);
+try{var t=localStorage.getItem("theme");
+if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+document.documentElement.setAttribute("data-theme",t);
+var m=document.querySelector("meta[name=theme-color]");
+if(m)m.setAttribute("content",t==="dark"?"#0e1e29":"#ffffff");}catch(e){}})();
+</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "name": "Adaptive Intelligence Lab",
+  "alternateName": "AIL",
+  "url": "https://ail-ssu.github.io/",
+  "logo": "https://ail-ssu.github.io/assets/img/brand/apple-touch-icon.png",
+  "sameAs": [
+    "https://scholar.google.com/citations?user=s0gtpmIAAAAJ",
+    "https://github.com/southflame"
+  ],
+  "parentOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": "Soongsil University",
+    "url": "https://www.ssu.ac.kr/"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "369 Sangdo-ro, Dongjak-gu",
+    "addressLocality": "Seoul",
+    "postalCode": "06978",
+    "addressCountry": "KR"
+  },
+  "member": {
+    "@type": "Person",
+    "name": "Namyup Kim",
+    "jobTitle": "Assistant Professor",
+    "url": "https://ail-ssu.github.io/people-pi.html"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Adaptive Intelligence Lab</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="research.html">Research</a>
+      <a class="nav-link" href="publications.html">Publications</a>
+      <a class="nav-link" href="people.html">People</a>
+      <a class="nav-link" href="news.html">News</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="join.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle data-theme-state="light" aria-label="Switch to dark theme"
+              data-to-dark="Switch to dark theme" data-to-light="Switch to light theme">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+        </svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-drawer-open aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-scrim" id="drawer-scrim"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="drawer-head">
+    <span class="eyebrow">Menu</span>
+    <button class="icon-btn" type="button" data-drawer-close aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <nav class="drawer-nav" aria-label="Mobile">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="people.html">People</a>
+    <a href="news.html">News</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="join.html">Contact</a>
+  </nav>
+  <div class="drawer-foot">
+    Adaptive Intelligence Lab<br>
+    School of AI Software, Soongsil University
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============================================================== HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+      <p class="hero-eyebrow">
+        <img src="assets/img/brand/ssu-symbol.png" alt="" width="264" height="112" loading="eager" decoding="async">
+        Soongsil University
+      </p>
+      <h1 class="hero-title">Adaptive<br>Intelligence Lab</h1>
+      <p class="hero-claim">
+        <span class="hero-kicker">Beyond chasing AGI</span>
+        We build <em>reliable</em>, <em>safe</em> and <em>adaptive</em> AI in the wild.
+      </p>
+      <p class="hero-lede">
+        Not the most general model, but one that keeps working, and stays safe, on things
+        it has never seen.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn-solid" href="join.html">Open positions <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-ghost" href="research.html">See the research <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="chip" href="join-kr.html" hreflang="ko" lang="ko">한국어 모집 안내</a>
+      </div>
+      </div><!-- /.hero-copy -->
+
+      <!-- The picture: lab photographs, newest first. GENERATED - the block
+           between the HERO markers is written by website-docs/figure-src/
+           build.py from the photographs in website-docs/lab-photos/ (drop a
+           picture there, or straight into assets/img/lab/, and run it; see
+           CONTRIBUTING.md, "Add lab photographs"). With more than one
+           photograph the carousel cross-fades by itself and shows its
+           controls; with one it is simply a picture. How it overlaps the
+           copy is all in section 5 of the stylesheet. -->
+      <div class="hero-media" data-carousel data-autoplay="6000"
+           role="group" aria-roledescription="carousel"
+           aria-label="Photographs from the lab">
+        <!-- HERO:frame -->
+        <div class="hero-frame" data-carousel-frame>
+          <ul class="hero-slides" role="list">
+            <li class="hero-slide is-current" data-slide>
+              <img src="assets/img/lab/2611-lab-960.webp" srcset="assets/img/lab/2611-lab-960.webp 960w, assets/img/lab/2611-lab.webp 1600w" sizes="(min-width: 56em) 54rem, 100vw" alt="Namyup Kim, so far the lab&#x27;s only member, stands in front of the galloping-horses relief on the Soongsil University campus, under autumn trees." width="1600" height="1200" fetchpriority="high" decoding="async" draggable="false" style="--focus: 22% 50%; --strip: 50% 100%">
+            </li>
+          </ul>
+          <a class="hero-frame-link" href="gallery.html" data-hero-link draggable="false"
+             aria-label="Open the gallery"><span aria-hidden="true">Gallery &rarr;</span></a>
+        </div>
+        <!-- /HERO:frame -->
+        <div class="hero-ctrl" data-carousel-ui></div>
+        <p class="sr-only" aria-live="polite" data-carousel-live></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= LATEST NEWS -->
+  <section class="section section--surface">
+    <div class="container">
+      <h2 class="section-title">Latest news</h2>
+
+      <!-- Generated from website-docs/news.json by website-docs/figure-src/build.py:
+           add an item THERE and re-run. The newest four are shown here. -->
+      <ol class="news-tiles" role="list" data-reveal-group="60">
+        <!-- NEWS:home -->
+        <li class="reveal">
+          <a class="news-tile" href="news.html#recruiting">
+            <span class="news-cat">Recruiting</span>
+            <span class="news-thumb news-thumb--lab"><img src="assets/img/brand/logo.png" alt="" width="325" height="325" loading="lazy" decoding="async"><span aria-hidden="true">Adaptive<br>Intelligence Lab</span></span>
+            <span class="news-tile-title">Recruiting graduate students and undergraduate interns</span>
+            <span class="news-tile-date">2026.12</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="news-tile" href="news.html#lab-opens">
+            <span class="news-cat">Lab</span>
+            <span class="news-thumb" data-shape="mid"><img src="assets/img/brand/ssu-symbol.png" alt="" width="264" height="112" loading="lazy" decoding="async"></span>
+            <span class="news-tile-title">The Adaptive Intelligence Lab opens at Soongsil University in fall 2026</span>
+            <span class="news-tile-date">2026.09</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="news-tile" href="news.html#aaai26">
+            <span class="news-cat">Publication</span>
+            <span class="news-thumb" data-shape="std"><img src="assets/img/news/aaai26.webp" alt="" width="720" height="446" loading="lazy" decoding="async"></span>
+            <span class="news-tile-title">Generalized referring segmentation paper accepted to AAAI 2026</span>
+            <span class="news-tile-date">2025.11</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="news-tile" href="news.html#phd">
+            <span class="news-cat">Milestone</span>
+            <span class="news-thumb" data-shape="square"><img src="assets/img/news/postech.webp" alt="" width="624" height="580" loading="lazy" decoding="async"></span>
+            <span class="news-tile-title">Namyup Kim receives his Ph.D. from POSTECH</span>
+            <span class="news-tile-date">2025.02</span>
+          </a>
+        </li>
+        <!-- /NEWS:home -->
+      </ol>
+
+      <p class="section-actions">
+        <a class="link-arrow" href="news.html">View all news <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ RESEARCH
+       One programme, so one card. Its thumbnail is the key visual (generated:
+       FIG:hero); the card opens the project on the research page. A second
+       project is a second <article>. -->
+  <section class="section" id="research">
+    <div class="container">
+      <h2 class="section-title">Research</h2>
+
+      <article class="card card--lift project project--link reveal">
+        <span class="card-rule" aria-hidden="true"></span>
+        <a class="card-link" href="research.html#r2s2r" aria-label="Real to sim to real: open the project"></a>
+        <div class="project-head">
+          <div class="project-thumb">
+            <!-- FIG:hero -->
+            <svg class="fig" id="hero" viewBox="208 0 464 464" role="img" aria-labelledby="hero-t hero-d" xmlns="http://www.w3.org/2000/svg"><title id="hero-t">Real to sim to real</title><desc id="hero-d">Three pictures stepped down a diagonal and joined by arrows: a photograph of a real kitchen cabinet, labelled real; a simulated twin of it with the drawer and door joints marked, labelled sim; and a robot arm reaching for a cabinet, labelled real. A dashed line runs from the robot back to the photograph, closing the loop.</desc><style>@media (prefers-reduced-motion:no-preference){.project-thumb.is-playing #hero .hero-t1{animation:fig-hero-in .55s cubic-bezier(.2,.7,.2,1) 0s both}.project-thumb.is-playing #hero .hero-a1{animation:fig-hero-fade .55s cubic-bezier(.2,.7,.2,1) 0.45s both}.project-thumb.is-playing #hero .hero-t2{animation:fig-hero-in .55s cubic-bezier(.2,.7,.2,1) 0.7s both}.project-thumb.is-playing #hero .hero-a2{animation:fig-hero-fade .55s cubic-bezier(.2,.7,.2,1) 1.15s both}.project-thumb.is-playing #hero .hero-t3{animation:fig-hero-in .55s cubic-bezier(.2,.7,.2,1) 1.4s both}.project-thumb.is-playing #hero .hero-loop{animation:fig-hero-fade .55s cubic-bezier(.2,.7,.2,1) 1.95s both}.project-thumb.is-playing #hero .hero-loop .s{animation:fig-hero-march 2.4s linear 2.1s 1 both}@keyframes fig-hero-in{from{opacity:0;transform:translateY(10px)}}@keyframes fig-hero-fade{from{opacity:0}}@keyframes fig-hero-march{from{stroke-dashoffset:54}to{stroke-dashoffset:0}}}</style><circle class="ft tone-brand" cx="428" cy="224" r="164" /><g class="hero-t1"><clipPath id="hero-photo-clip"><rect x="264" y="48" width="144" height="108" rx="8"/></clipPath><rect class="fmat" x="264" y="48" width="144" height="108" rx="8"/><image href="assets/img/research/obs.webp" x="264" y="48" width="144" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#hero-photo-clip)"/><rect class="s1 tone-line" data-box="photo" x="264" y="48" width="144" height="108" rx="8"/><rect class="f tone-muted" data-box="photo-chip" x="264" y="164" width="64" height="32" rx="16"/><text class="tx t-display tone-on" x="296" y="187.2" font-size="20" font-weight="700" text-anchor="middle">real</text></g><g class="hero-t2"><clipPath id="hero-twin-clip"><rect x="336" y="128" width="184" height="192" rx="8"/></clipPath><rect class="fmat" x="336" y="128" width="184" height="192" rx="8"/><image href="assets/img/research/twin.webp" x="336" y="128" width="184" height="192" preserveAspectRatio="xMidYMid slice" clip-path="url(#hero-twin-clip)"/><rect class="s1 tone-line" data-box="twin" x="336" y="128" width="184" height="192" rx="8"/><rect class="f tone-brand" data-box="twin-chip" x="336" y="328" width="64" height="32" rx="16"/><text class="tx t-display tone-on" x="368" y="351.2" font-size="20" font-weight="700" text-anchor="middle">sim</text></g><g class="hero-t3"><clipPath id="hero-robot-clip"><rect x="448" y="292" width="144" height="108" rx="8"/></clipPath><rect class="fmat" x="448" y="292" width="144" height="108" rx="8"/><image href="assets/img/research/policy.webp" x="448" y="292" width="144" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#hero-robot-clip)"/><rect class="s1 tone-line" data-box="robot" x="448" y="292" width="144" height="108" rx="8"/><rect class="f tone-muted" data-box="robot-chip" x="448" y="408" width="64" height="32" rx="16"/><text class="tx t-display tone-on" x="480" y="431.2" font-size="20" font-weight="700" text-anchor="middle">real</text></g><g class="hero-a1"><g class="fg-wire tone-ink" data-wire data-a="408,88" data-b="440,128"><path class="s tone-ink" d="M408 88L428 88Q440 88 440 100L440 118"/><path class="f tone-ink" d="M440 128L435.5 117L444.5 117Z"/></g></g><g class="hero-a2"><g class="fg-wire tone-ink" data-wire data-a="416,320" data-b="448,360"><path class="s tone-ink" d="M416 320L416 349Q416 360 427 360L438 360"/><path class="f tone-ink" d="M448 360L437 364.5L437 355.5Z"/></g></g><g class="hero-loop"><g class="fg-wire tone-orange" data-wire data-a="592,346" data-b="336,48"><path class="s tone-orange" d="M592 346L604 346Q616 346 616 334L616 144Q616 24 496 24L343 24Q336 24 336 31L336 38" stroke-dasharray="2 7"/><path class="f tone-orange" d="M336 48L331.5 37L340.5 37Z"/></g></g></svg>
+            <!-- /FIG:hero -->
+          </div>
+          <div class="project-text">
+            <p class="project-status">In progress</p>
+            <h3>Real to sim to real</h3>
+            <p class="project-sum">One loop for robot learning: a real scene becomes a simulated twin, a world model imagines in it, a grounding model reads the instruction, and a policy goes back to real objects.</p>
+            <div class="pill-row">
+              <span class="pill">Twin</span>
+              <span class="pill">World</span>
+              <span class="pill">Ground</span>
+              <span class="pill pill--quiet">Policy &middot; next</span>
+            </div>
+            <p class="project-more"><span class="link-arrow">Open the project <span class="arrow" aria-hidden="true">&rarr;</span></span></p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================== JOIN CTA -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="card card--flat">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow--warm">Openings</span>
+            <h2 class="section-title">Students and collaborators</h2>
+          </div>
+          <p class="section-sub">
+            We are recruiting graduate students and undergraduate interns, and welcome
+            partners in service and manufacturing robotics.
+          </p>
+        </div>
+        <p class="section-actions">
+          <a class="link-arrow" href="join.html">See open positions <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand">Adaptive Intelligence Lab</p>
+        <p>School of AI Software, Soongsil University</p>
+        <img class="footer-logo" src="assets/img/brand/ssu-logo-white.png" width="209" height="42"
+             alt="Soongsil University" loading="lazy" decoding="async">
+      </div>
+      <dl class="footer-dl">
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:namyup.kim@ssu.ac.kr">namyup.kim@ssu.ac.kr</a></dd>
+        </div>
+        <div>
+          <dt>Department</dt>
+          <dd><a href="https://ai.ssu.ac.kr/" target="_blank" rel="noopener noreferrer">ai.ssu.ac.kr</a></dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd>369 Sangdo-ro, Dongjak-gu, Seoul 06978, Korea</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Adaptive Intelligence Lab, Soongsil University.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
