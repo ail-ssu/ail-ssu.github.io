@@ -27,7 +27,7 @@ assets/img/pub/teaser/    one 16:10 teaser per paper, 1-4 frames each, two sizes
 assets/img/lab/           lab photographs, generated
 assets/img/research/      the photographs and renders the figures use
 assets/video/             the WEDGE comparison clip
-assets/img/               people/ brand/ + og-cover-v2.png
+assets/img/               people/ brand/ + og-cover-v3.png
 CONTRIBUTING.md           how to add news, papers, photographs and people
 LICENSE                   MIT for the code, all rights reserved for the content
 
