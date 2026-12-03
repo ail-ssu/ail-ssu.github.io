@@ -105,12 +105,11 @@ Never edit the HTML between the `NEWS:` markers by hand - the next build overwri
 - `text` and `link` are optional. Old paper news needs no sentence.
 - `thumb.logo` names a file in `assets/img/news/` without its extension (`.svg`, `.webp`,
   `.png` or `.jpg`); `"ssu"` is the university symbol, `"lab"` the lab's mark and name.
-  `"photo": "2611_lab.jpg"` (a file or event folder in `website-docs/lab-photos/`) fills
-  the tile with that photograph instead; keep a `"logo"` beside it as the fallback.
-  `"swap": "2611_lab.jpg"` keeps the logo; on the news page the tile then cross-fades
-  between the logo and that photograph, and a click opens the photograph. An event folder
-  works too (`"swap": "2502-graduation"`): its cover fades in, and the click opens all of
-  its photographs. The home page
+  `"photo": "2611-lab"` (a post folder in `website-docs/lab-photos/`, or one file name in
+  it) fills the tile with that photograph instead; keep a `"logo"` beside it as the fallback.
+  `"swap": "2611-lab"` keeps the logo; on the news page the tile then cross-fades
+  between the logo and the post's cover, and a click opens the post's photographs
+  (`"swap": "2502-graduation"` opens both graduation photographs). The home page
   shows the logo only. When there is no such file the
   two `badge` strings are typeset on the same tile instead, so a new venue works
   before anyone has found its logo.
@@ -192,33 +191,34 @@ list uses.
 ## Add lab photographs
 
 The newest photographs are the picture on the home page (up to six, cross-fading when
-there is more than one). `gallery.html` shows one card per EVENT: a file on its own is an
-event of one photograph, and a subfolder of `lab-photos/` is an event holding every
-photograph inside it (the card shows the count and opens them in a viewer).
+there is more than one). `gallery.html` shows one card per POST, and **every post is one
+folder** in `lab-photos/`, even a post of one photograph (the card shows the count and
+opens them in a viewer).
 
-1. Put the files in `../website-docs/lab-photos/`. (If you drop one straight into
-   `assets/img/lab/` the script moves it there for you - an original must not stay in
-   the published folder: it is several megabytes and carries its GPS position.)
-   Name them `YYYY-MM-short-title.jpg` or `YYMM_short-title.jpg`:
-   `2026-11-first-lab-meeting.jpg` becomes "First lab meeting", 2026.11.
+1. Make a folder in `../website-docs/lab-photos/` named `YYYY-MM-short-title` or
+   `YYMM-short-title` (`2026-11-first-lab-meeting` becomes "First lab meeting", 2026.11)
+   and put the photographs in it. They show in file-name order: prefix `01-`, `02-`, ...
+   to set it. (A file dropped straight into `assets/img/lab/` is moved to
+   `lab-photos/_inbox/`, which is not published - an original must not stay in the
+   published folder: it is several megabytes and carries its GPS position.)
 2. Describe them in `../website-docs/lab-photos/photos.json` - optional, but the home
    page looks better for it:
 
    ```json
-   { "2611_lab.jpg": { "title": "On campus",
-                       "alt": "One sentence saying what the photograph shows.",
-                       "focus": "22% 50%",
-                       "hero": true } }
+   { "2611-lab":              { "title": "On campus", "hero": true },
+     "2611-lab/2611_lab.jpg": { "alt": "One sentence saying what the photograph shows.",
+                                "focus": "22% 50%" } }
    ```
 
    `focus` is where the subject is (a CSS `object-position`). On a wide screen the left
    part of the home-page photograph runs under the text and fades, so the subject should
    end up in the right half: a smaller first number moves the picture right.
-   `"hero": false` keeps a photograph out of the home page. An event (file or folder
-   name) also takes `"note"` (a record of the event under the photograph in the viewer,
-   two sentences at most), `"place"` (the grey line under the date), `"date"` (to print something
-   other than `2026.11`) and `"cover"` (which file of a folder is the card's picture);
-   `"strip"` is the focus for the 3:2 crop the home page uses on a narrow screen.
+   `"hero": false` keeps a photograph out of the home page. A post (folder name) also
+   takes `"note"` (a record of the post under the photograph in the viewer, two sentences
+   at most; a photograph's own `"caption"` replaces it for that photograph), `"place"`
+   (the grey line under the date), `"date"` (to print something other than `2026.11`)
+   and `"cover"` (which file is the card's picture); `"strip"` is the focus for the 3:2
+   crop the home page uses on a narrow screen.
    The full list, in Korean, is in `lab-photos/README.md`.
 3. Run, then look:
 
@@ -228,8 +228,8 @@ photograph inside it (the card shows the count and opens them in a viewer).
    python check_hero.py        # the copy must stay legible over the new photograph
    ```
 
-To remove a photograph, delete it from `lab-photos/` and its two `.webp` copies from
-`assets/img/lab/`, and run `build.py` again.
+To remove or rename a photograph or a post folder, also delete its old two `.webp`
+copies from `assets/img/lab/`, and run `build.py` again (`check_site.py` flags leftovers).
 
 Ask the people in a photograph before publishing it, and check that no screen or
 whiteboard in it shows unpublished results.

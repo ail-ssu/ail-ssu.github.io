@@ -276,27 +276,15 @@ if(m)m.setAttribute("content",t==="dark"?"#0e1e29":"#ffffff");}catch(e){}})();
     <div class="container">
       <div class="contact-grid">
 
-        <!-- The embed costs 478 KB of third-party script and 245 KB of fonts and
-             makes this the slowest page on the site by four times, so it is not
-             loaded until someone asks for it. The button is swapped for the real
-             iframe by main.js; with no JavaScript it degrades to the map links
-             below, which are the ones Korean visitors would use anyway. -->
+        <!-- Google Maps, shown straight away (the PI asked for no click-to-load
+             step). loading="lazy" keeps its ~720 KB of script and fonts off the
+             first paint: the browser fetches the frame as it nears the screen. -->
         <div class="map-frame">
-          <a class="map-facade"
-             href="https://www.google.com/maps/search/?api=1&amp;query=Soongsil+University%2C+369+Sangdo-ro%2C+Dongjak-gu%2C+Seoul"
-             target="_blank" rel="noopener noreferrer"
-             data-map-embed="https://www.google.com/maps?q=Soongsil+University,+369+Sangdo-ro,+Dongjak-gu,+Seoul&amp;output=embed&amp;hl=en"
-             data-map-title="Map showing Soongsil University, 369 Sangdo-ro, Dongjak-gu, Seoul">
-            <svg class="map-facade-pin" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"></path>
-              <circle cx="12" cy="10" r="2.6"></circle>
-            </svg>
-            <span class="map-facade-title">Soongsil University</span>
-            <span class="map-facade-sub">369 Sangdo-ro, Dongjak-gu, Seoul</span>
-            <span class="map-facade-cta map-facade-cta--js">Load the interactive map <span class="arrow" aria-hidden="true">&rarr;</span></span>
-            <span class="map-facade-cta map-facade-cta--nojs">Open in Google Maps <span class="arrow" aria-hidden="true">&rarr;</span></span>
-            <span class="map-facade-note">Loads Google Maps, a third-party service.</span>
-          </a>
+          <iframe src="https://www.google.com/maps?q=Soongsil+University,+369+Sangdo-ro,+Dongjak-gu,+Seoul&amp;output=embed&amp;hl=en"
+                  title="Map showing Soongsil University, 369 Sangdo-ro, Dongjak-gu, Seoul"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                  allowfullscreen></iframe>
         </div>
 
         <div class="card contact-panel">
@@ -318,7 +306,7 @@ if(m)m.setAttribute("content",t==="dark"?"#0e1e29":"#ffffff");}catch(e){}})();
             </div>
             <div>
               <dt>Getting here</dt>
-              <dd>Soongsil University Station, Seoul Subway Line 7, Exit 3.<br>
+              <dd>Soongsil University Station, Seoul Subway Line 7.<br>
                 Open in
                 <a class="link-inline" href="https://map.naver.com/p/search/%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90" target="_blank" rel="noopener noreferrer">Naver Map</a>
                 or
@@ -370,6 +358,7 @@ if(m)m.setAttribute("content",t==="dark"?"#0e1e29":"#ffffff");}catch(e){}})();
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 Adaptive Intelligence Lab, Soongsil University.</p>
+      <p>Design inspired by the <a href="https://spatial.cau.ac.kr/" target="_blank" rel="noopener noreferrer">Spatial Intelligence Lab</a> website.</p>
     </div>
   </div>
 </footer>

@@ -201,27 +201,6 @@
     });
   });
 
-  /* ------------------------------------------------- 5d. MAP ON DEMAND
-     Swap the stand-in for the real embed, in place, when someone asks for a
-     map. Until then join.html costs nothing extra. */
-  guard("mapfacade", function () {
-    var link = document.querySelector("[data-map-embed]");
-    if (!link) return;
-    link.addEventListener("click", function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;  // let
-      e.preventDefault();                                            // open-in-
-      var frame = document.createElement("iframe");                  // new-tab
-      frame.title = link.getAttribute("data-map-title") || "Map";    // through
-      frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
-      frame.setAttribute("sandbox",
-        "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-      frame.setAttribute("allowfullscreen", "");
-      frame.src = link.getAttribute("data-map-embed");
-      link.parentNode.replaceChild(frame, link);
-      frame.focus();
-    });
-  });
-
   /* ------------------------------------------------ 5c. DEEP LINKS INTO <details>
      A fragment that points inside a closed <details> has to arrive with it
      open, and browsers do not agree on whether they expand one for a
