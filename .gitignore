@@ -3,3 +3,10 @@ Thumbs.db
 .DS_Store
 *.tmp
 ~$*
+
+# originals dropped here by mistake (build.py publishes .webp only; originals carry GPS)
+assets/img/lab/*.jpg
+assets/img/lab/*.jpeg
+assets/img/lab/*.JPG
+assets/img/lab/*.png
+assets/img/lab/*.heic
