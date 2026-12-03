@@ -7,7 +7,7 @@ one script - see "Add a publication" below and `README.md`.
 
 > **Everything in this folder is published.** GitHub Pages serves every file here,
 > including `.md` files. Working notes, personal contact details and strategy documents
-> belong in `../website-docs/`, which is outside the site root.
+> belong in `../website-source/`, which is outside the site root.
 
 ## Preview locally
 
@@ -28,7 +28,7 @@ publications.html   Three stacked sections (Conference / Journal / Thesis & pate
                     each grouped by year, each paper with a teaser
 people.html         PI card, students, alumni
 people-pi.html      The PI's profile
-news.html           Full news list (generated from website-docs/news.json)
+news.html           Full news list (generated from website-source/news.json)
 gallery.html        Lab photographs (generated)
 join.html           Open positions + contact + map
 join-kr.html        The same, in Korean. <html lang="ko">; linked from join.html
@@ -48,7 +48,7 @@ assets/img/people/       Member portraits (3:4 crop, 600x800)
 assets/img/brand/        Logos and favicons
 LICENSE                  MIT for the code; the content is all rights reserved
 
-../website-docs/              NOT published.
+../website-source/              NOT published.
   lab-photos/                 originals of the lab photographs
   figure-src/                 sources and tools for every generated picture:
     build.py                  writes the generated blocks into the pages
@@ -78,7 +78,7 @@ done
 
 ## Add a news item
 
-One place: **`website-docs/news.json`** (outside this folder - working files are not
+One place: **`website-source/news.json`** (outside this folder - working files are not
 published). Add an entry at the TOP, newest first, then run the build:
 
 ```json
@@ -94,18 +94,18 @@ published). Add an entry at the TOP, newest first, then run the build:
 ```
 
 ```bash
-python website-docs/figure-src/build.py
+python website-source/figure-src/build.py
 ```
 
 That fills `news.html` (every item) and the home page (the newest four, as tiles).
 Never edit the HTML between the `NEWS:` markers by hand - the next build overwrites it.
 
 - `id` becomes the anchor (`news.html#short-slug`). Do not change it once published.
-- `category` is one of Lab, Recruiting, Publication, Award, Milestone.
+- `category` is one of Lab, Recruiting, Publication, Award, Grant, Milestone.
 - `text` and `link` are optional. Old paper news needs no sentence.
 - `thumb.logo` names a file in `assets/img/news/` without its extension (`.svg`, `.webp`,
   `.png` or `.jpg`); `"ssu"` is the university symbol, `"lab"` the lab's mark and name.
-  `"photo": "2611-lab"` (a post folder in `website-docs/lab-photos/`, or one file name in
+  `"photo": "2611-lab"` (a post folder in `website-source/lab-photos/`, or one file name in
   it) fills the tile with that photograph instead; keep a `"logo"` beside it as the fallback.
   `"swap": "2611-lab"` keeps the logo; on the news page the tile then cross-fades
   between the logo and the post's cover, and a click opens the post's photographs
@@ -114,8 +114,8 @@ Never edit the HTML between the `NEWS:` markers by hand - the next build overwri
   two `badge` strings are typeset on the same tile instead, so a new venue works
   before anyone has found its logo.
 - To make a logo file from a venue's own artwork (PNG or SVG), keep the original in
-  `website-docs/news-logos/`, note its source in `SOURCES.md` there, and run
-  `python -I website-docs/figure-src/news_logos.py <original> <name>`. It crops and
+  `website-source/news-logos/`, note its source in `SOURCES.md` there, and run
+  `python -I website-source/figure-src/news_logos.py <original> <name>`. It crops and
   scales; it does not redraw. The tile is white in both themes, and takes the logo's
   own colour when the artwork comes on a dark ground.
 
@@ -173,7 +173,7 @@ written for you. A teaser is 1-4 frames drawn on an 800x500 canvas and exported 
 1600x1000 (shown 16:10 everywhere), or a before/after pair. To make one:
 
 ```bash
-cd ../website-docs/figure-src
+cd ../website-source/figure-src
 mkdir teasers/kim2027key                 # the folder name is the key
 # write teasers/kim2027key/index.html and meta.json - copy an existing teaser,
 # and read teaser-kit/SPEC.md first: it is short and every rule in it is checkable
@@ -195,13 +195,13 @@ there is more than one). `gallery.html` shows one card per POST, and **every pos
 folder** in `lab-photos/`, even a post of one photograph (the card shows the count and
 opens them in a viewer).
 
-1. Make a folder in `../website-docs/lab-photos/` named `YYYY-MM-short-title` or
+1. Make a folder in `../website-source/lab-photos/` named `YYYY-MM-short-title` or
    `YYMM-short-title` (`2026-11-first-lab-meeting` becomes "First lab meeting", 2026.11)
    and put the photographs in it. They show in file-name order: prefix `01-`, `02-`, ...
    to set it. (A file dropped straight into `assets/img/lab/` is moved to
    `lab-photos/_inbox/`, which is not published - an original must not stay in the
    published folder: it is several megabytes and carries its GPS position.)
-2. Describe them in `../website-docs/lab-photos/photos.json` - optional, but the home
+2. Describe them in `../website-source/lab-photos/photos.json` - optional, but the home
    page looks better for it:
 
    ```json
@@ -223,7 +223,7 @@ opens them in a viewer).
 3. Run, then look:
 
    ```bash
-   cd ../website-docs/figure-src
+   cd ../website-source/figure-src
    python build.py
    python check_hero.py        # the copy must stay legible over the new photograph
    ```
@@ -242,7 +242,7 @@ The CV is written on Overleaf; a git clone of the project sits next to the site
 (where, is in `build_cv.py`). Edit it there or on Overleaf, then publish:
 
 ```bash
-cd ../website-docs/figure-src
+cd ../website-source/figure-src
 python build_cv.py      # pulls from Overleaf, writes assets/cv/namyup-kim-cv.pdf
 ```
 
@@ -334,7 +334,7 @@ print('IN SYNC' if t(a)==t(b) else 'DIVERGED: %s'%sorted(t(a)^t(b)))"
 Serve the site (`python -m http.server 8765` in this folder), then:
 
 ```bash
-cd ../website-docs/figure-src
+cd ../website-source/figure-src
 python build.py --check      # the generated blocks are up to date
 python check_site.py         # links, anchors, assets (case-sensitive), structure, unused files
 python check_behaviour.py    # filter, teasers, lightbox, no-JS, blocked script, focus

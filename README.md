@@ -31,7 +31,7 @@ assets/img/               people/ brand/ + og-cover.png
 CONTRIBUTING.md           how to add news, papers, photographs and people
 LICENSE                   MIT for the code, all rights reserved for the content
 
-../website-docs/          NOT part of the site - everything in THIS folder is served
+../website-source/          NOT part of the site - everything in THIS folder is served
   VERIFY.md               what must be confirmed before launch
   SOURCE-FACTS.md         every fact on the site, traced to its source
   DEPLOY.md               GitHub org + Pages + custom domain setup
@@ -42,7 +42,7 @@ LICENSE                   MIT for the code, all rights reserved for the content
 ## Generated pictures
 
 Three things on the site are generated, and their sources live outside the published
-folder in `../website-docs/`:
+folder in `../website-source/`:
 
 | On the page | Source | Tool |
 |---|---|---|
@@ -54,7 +54,7 @@ folder in `../website-docs/`:
 markers (`<!-- FIG:fig-01 -->` ... `<!-- /FIG:fig-01 -->`, `TEASER:`, `HERO:`, `LAB:`); **never edit between the markers by hand** - re-run:
 
 ```bash
-cd ../website-docs/figure-src
+cd ../website-source/figure-src
 python build.py            # rewrites every marked block
 python build.py --check    # reports, writes nothing
 ```
@@ -152,7 +152,7 @@ University's official CI colours** in place of that site's navy:
 | `--accent-400` | `#5EC1C3` | SSU Light Blue, Pantone 325 |
 
 Soongsil publishes no official hex values, only Pantone and CMYK; these were sampled from
-the official logo artwork. See `../website-docs/SOURCE-FACTS.md`.
+the official logo artwork. See `../website-source/SOURCE-FACTS.md`.
 
 Dark mode works by **inverting the colour ramp** rather than adding overrides: in dark mode
 `--ssu-50` becomes the darkest step and `--ssu-900` the lightest, so every component keeps
@@ -169,11 +169,11 @@ delays the font, not the page.
 
 ## Before launch
 
-Work through **`../website-docs/VERIFY.md`** - it lists what only the PI can confirm -
+Work through **`../website-source/VERIFY.md`** - it lists what only the PI can confirm -
 and run the four checks in `CONTRIBUTING.md`.
 
 > Anything placed inside this folder is published, this file included. Keep working
-> notes, personal contact details and strategy documents in `../website-docs/`, which
+> notes, personal contact details and strategy documents in `../website-source/`, which
 > sits outside the site root.
 
 ## Handover
@@ -181,4 +181,4 @@ and run the four checks in `CONTRIBUTING.md`.
 The site lives in a GitHub organization so that ownership can be transferred without
 touching anyone's personal account. If the `ail.ssu.ac.kr` custom domain is ever revoked,
 **both** URLs break until someone removes the custom domain in Settings → Pages, which
-reverts the site to `ail-ssu.github.io`. See `../website-docs/DEPLOY.md`.
+reverts the site to `ail-ssu.github.io`. See `../website-source/DEPLOY.md`.
