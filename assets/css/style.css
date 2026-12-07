@@ -1600,9 +1600,23 @@ details.panel--more > summary:hover .thread-mark { border-color: var(--border-st
 /* The widget draws itself at a fixed 650 px; main.js scales it down to fit. */
 .visitors-map {
   max-width: 650px; aspect-ratio: 2.04; margin: .75rem auto 0;
-  border-radius: var(--radius-xl); overflow: hidden; background: #002331;
+  border-radius: var(--radius-xl); overflow: hidden; background: var(--ssu-950);
 }
 .visitors-map-scale { width: 650px; transform-origin: 0 0; }
+/* The sea is the footer ground in both themes. The service draws the map picture
+   in the colour named in its URL (co_...), so each theme names its own; these
+   override the light-theme picture the widget sets inline. */
+.visitors-map { --visitors-sea-map: url("https://mapmyvisitors.com/generated_content/backs/bg-w_650-co_002331-cl_245a76.png"); }
+:root[data-theme="dark"] .visitors-map { --visitors-sea-map: url("https://mapmyvisitors.com/generated_content/backs/bg-w_650-co_15293a-cl_245a76.png"); }
+.visitors-map .mapmyvisitors-map { background-image: var(--visitors-sea-map) !important; }
+.visitors-map .mapmyvisitors-map-container { background-color: var(--ssu-950) !important; }
+/* No zoom: the widget's +/- buttons go, and the +/- box drawn into its background
+   picture (x 4-32, y 257-313 of the 650 x 318 map) is covered in the sea colour. */
+.visitors-map .jvectormap-zoomin, .visitors-map .jvectormap-zoomout { display: none !important; }
+.visitors-map .mapmyvisitors-map::after {
+  content: ""; position: absolute; z-index: 1; left: 0; bottom: 0; width: 40px; height: 70px;
+  background: var(--ssu-950);
+}
 @media (prefers-reduced-motion: reduce) { .visitors-egg, .visitors, .visitors.is-open { transition: none; } }
 
 /* ---------------------------------------------------------- 15. ERROR PAGE */
