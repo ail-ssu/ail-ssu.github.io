@@ -1511,6 +1511,7 @@ details.panel--more > summary:hover .thread-mark { border-color: var(--border-st
 .recruit-head { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .recruit-card h3 { font-size: 1.125rem; font-weight: 700; color: var(--ssu-900); }
 .recruit-card > p { margin-top: .875rem; font-size: .9375rem; line-height: 1.7; color: var(--muted); }
+.recruit-cta { margin-top: 1.5rem; }         /* the card's apply button, under its spec list */
 /* keep-all stops Hangul breaking mid-eojeol but not a break at a Latin
    hyphen, which split "Real-to-Sim" across two lines in the Korean
    research-areas row. */
