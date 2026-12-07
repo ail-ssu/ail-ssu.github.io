@@ -1239,4 +1239,73 @@
       })(links[k]);
     }
   });
+
+  /* ------------------------------------------------- 11. VISITOR MAP (easter egg)
+     A faint globe in the footer's copyright line opens a MapMyVisitors world
+     map. The widget script loads on every page, after the page has finished
+     loading, because loading it is what counts the visit; the map itself stays
+     folded away until someone presses the globe.
+     KEY is the d=... value from the widget code mapmyvisitors.com gives the
+     account. While it is empty the globe stays hidden and nothing loads. */
+  guard("visitors", function () {
+    var KEY = "meJb9_lTK2aChHpTHrAO2LENwxxxt0TpWexCf0on7uY";
+    var W = 650;                                   // the widget's own width, in px
+    var COLOURS = "cl=245a76&co=002331&cmo=5ec1c3&cmn=ffffff&ct=c9d6dd";   // land, sea, older dots, new dots, text
+    var STATS = "https://mapmyvisitors.com/web/1c9xx";   // the account's public statistics page
+    var btn = document.querySelector("[data-visitors-toggle]");
+    var panel = document.getElementById("visitors");
+    if (!KEY || !btn || !panel) return;
+    var frame = panel.querySelector(".visitors-map");
+    var slot = panel.querySelector(".visitors-map-scale");
+    btn.hidden = false;
+
+    function load() {
+      if (document.getElementById("mapmyvisitors")) return;
+      var s = document.createElement("script");
+      s.id = "mapmyvisitors";                      // the widget looks itself up by this id
+      s.async = true;
+      s.src = "https://mapmyvisitors.com/map.js?w=" + W + "&t=t&d=" + encodeURIComponent(KEY) + "&" + COLOURS;
+      slot.appendChild(s);                         // and draws the map right after the tag
+    }
+    function later() { setTimeout(load, 1000); }
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+
+    // The widget wraps the map in a link to mapmyvisitors.com's front page; point it
+    // at the statistics page instead, in a new tab. Done again at click time (capture
+    // runs before the link follows its href) in case the widget rewrites it.
+    function retarget() {
+      var a = slot.querySelector("#mapmyvisitors-widget");
+      if (!a) return;
+      a.href = STATS; a.target = "_blank"; a.rel = "noopener noreferrer";
+    }
+    frame.addEventListener("click", retarget, true);
+
+    function fit() {
+      retarget();
+      var s = Math.min(1, frame.clientWidth / W);
+      slot.style.transform = s < 1 ? "scale(" + s + ")" : "";
+      var h = slot.offsetHeight;
+      frame.style.height = h > 40 ? Math.round(h * s) + "px" : "";   // until the map arrives, CSS keeps its 2.04 shape
+      frame.style.aspectRatio = h > 40 ? "auto" : "";
+    }
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(slot);
+    window.addEventListener("resize", fit);
+
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      panel.classList.toggle("is-open", open);
+      if (!open) return;
+      load();                                      // in case someone is quicker than the load event
+      fit();
+      var done = false;
+      function reveal() {
+        if (done) return; done = true;
+        // the panel is the last thing on the page: scroll to the end, footer padding included
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      }
+      panel.addEventListener("transitionend", reveal, { once: true });
+      setTimeout(reveal, reduceMotion.matches ? 0 : 600);
+    });
+  });
 })();

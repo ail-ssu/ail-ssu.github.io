@@ -1571,6 +1571,40 @@ details.panel--more > summary:hover .thread-mark { border-color: var(--border-st
 .footer-bottom a { text-decoration: underline; text-underline-offset: 2px; }
 .footer-bottom a:hover { color: #fff; }
 
+/* Easter egg: a faint globe in the copyright line, right after "Lab", opens the
+   visitor map below (main.js, "visitors"). The button stays hidden until the map
+   is configured. White at .4 keeps the icon at 3:1 or better on both footer grounds. */
+.visitors-egg {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; vertical-align: -.25em;
+  width: 1rem; height: 1rem; margin-left: .15em; border-radius: 999px;
+  color: rgba(255,255,255,.4); cursor: pointer;
+  transition: color .2s, transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.visitors-egg::before { content: ""; position: absolute; inset: -.4375rem; }   /* a 30 px target, the line unmoved */
+.visitors-egg[hidden] { display: none; }
+.visitors-egg svg { flex: none; max-width: none; }   /* the global svg max-width would squeeze it */
+.visitors-egg:hover { color: var(--accent-400); transform: rotate(-20deg); }
+.visitors-egg[aria-expanded="true"] { color: var(--accent-400); transform: rotate(360deg); }
+/* Collapsed: no height and not focusable. visibility waits for the close to finish. */
+.visitors {
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows .5s ease, visibility 0s linear .5s;
+}
+.visitors.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .5s ease; }
+.visitors-inner { min-height: 0; overflow: hidden; }
+.visitors-title {
+  padding-top: 1.25rem; text-align: center;
+  font-family: var(--font-display); font-size: .75rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6);
+}
+/* The widget draws itself at a fixed 650 px; main.js scales it down to fit. */
+.visitors-map {
+  max-width: 650px; aspect-ratio: 2.04; margin: .75rem auto 0;
+  border-radius: var(--radius-xl); overflow: hidden; background: #002331;
+}
+.visitors-map-scale { width: 650px; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { .visitors-egg, .visitors, .visitors.is-open { transition: none; } }
+
 /* ---------------------------------------------------------- 15. ERROR PAGE */
 .error-page { min-height: calc(100svh - var(--header-h-lg) - 17rem); display: flex; align-items: center; }
 .error-page .container { text-align: center; padding-block: 5rem; }
