@@ -1512,6 +1512,12 @@ details.panel--more > summary:hover .thread-mark { border-color: var(--border-st
 .recruit-card h3 { font-size: 1.125rem; font-weight: 700; color: var(--ssu-900); }
 .recruit-card > p { margin-top: .875rem; font-size: .9375rem; line-height: 1.7; color: var(--muted); }
 .recruit-cta { margin-top: 1.5rem; }         /* the card's apply button, under its spec list */
+/* one line under both cards: applying is not a commitment, both sides decide after the meeting */
+.recruit-both {
+  max-width: 40rem; margin: 2rem auto 0; text-align: center; text-wrap: balance;
+  font-size: .9375rem; line-height: 1.7; color: var(--muted);
+}
+[lang="ko"] .recruit-both { word-break: keep-all; }
 /* keep-all stops Hangul breaking mid-eojeol but not a break at a Latin
    hyphen, which split "Real-to-Sim" across two lines in the Korean
    research-areas row. */
