@@ -795,6 +795,16 @@ main:focus { outline: none; }
 .btn-ghost .arrow { transition: transform .3s var(--ease-out-expo); }
 .btn-ghost:hover .arrow, .btn-solid:hover .arrow { transform: translateX(.25rem); }
 
+/* Where an apply button was, while applications are closed: same shape, plainly
+   not a control (no link, no hover, dashed like .pill--quiet). */
+.btn-closed {
+  display: inline-flex; align-items: center; width: fit-content;
+  padding: .625rem 1.25rem; border-radius: 999px;
+  border: 1px dashed var(--border-strong); color: var(--muted);
+  font-family: var(--font-display); font-size: .875rem; font-weight: 600;
+}
+[lang="ko"] .btn-closed { font-family: var(--font-sans); }
+
 /* --------------------------------------------------------------- 8. CARDS */
 /* Text inside a card or panel runs to the card's inner edge. A paragraph held
    to a reading measure inside a wider box leaves a ragged empty strip down the
