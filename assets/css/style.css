@@ -795,13 +795,16 @@ main:focus { outline: none; }
 .btn-ghost .arrow { transition: transform .3s var(--ease-out-expo); }
 .btn-ghost:hover .arrow, .btn-solid:hover .arrow { transform: translateX(.25rem); }
 
-/* Where an apply button was, while applications are closed: same shape, plainly
-   not a control (no link, no hover, dashed like .pill--quiet). */
+/* Where an apply button was, while applications are closed: the same pill as
+   .btn-solid in a quiet grey, and plainly not a control (no link, no hover).
+   The grey is the card's own rule colour thinned into its background, so it carries
+   the site's blue tint and follows light and dark by itself. */
 .btn-closed {
   display: inline-flex; align-items: center; width: fit-content;
   padding: .625rem 1.25rem; border-radius: 999px;
-  border: 1px dashed var(--border-strong); color: var(--muted);
+  background: color-mix(in srgb, var(--line) 50%, var(--card-bg)); color: var(--muted);
   font-family: var(--font-display); font-size: .875rem; font-weight: 600;
+  cursor: default;
 }
 [lang="ko"] .btn-closed { font-family: var(--font-sans); }
 
