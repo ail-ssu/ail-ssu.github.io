@@ -1515,9 +1515,12 @@ details.panel--more > summary:hover .thread-mark { border-color: var(--border-st
 
 .recruit-grid { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
 @media (min-width: 64em) {
-  /* start, not stretch: an equal-height pair leaves the shorter card with a
-     long empty tail, and these two are not the same length by nature. */
-  .recruit-grid { grid-template-columns: repeat(2, 1fr); align-items: start; }
+  /* One height for the pair, buttons on one line. The two texts are kept within a
+     few pixels of each other, so stretching leaves no empty tail; if one card
+     grows by a row again, shorten its text. */
+  .recruit-grid { grid-template-columns: repeat(2, 1fr); align-items: stretch; }
+  .recruit-card .recruit-cta { margin-top: auto; }
+  .recruit-card .spec-dl { margin-bottom: 1.5rem; }
 }
 .recruit-card { padding: 1.75rem; }
 @media (min-width: 40em) { .recruit-card { padding: 2rem; } }
